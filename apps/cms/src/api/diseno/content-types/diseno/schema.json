@@ -1,0 +1,38 @@
+{
+  "kind": "collectionType",
+  "collectionName": "disenos",
+  "info": {
+    "singularName": "diseno",
+    "pluralName": "disenos",
+    "displayName": "Diseño"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "titulo": { "type": "string", "required": true },
+    "slug": { "type": "uid", "targetField": "titulo" },
+    "descripcion": { "type": "richtext" },
+    "categoria": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::categoria.categoria",
+      "inversedBy": "disenos"
+    },
+    "galeria": { "type": "media", "multiple": true, "required": true },
+    "tags": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::tag.tag"
+    },
+    "autor": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::autor.autor",
+      "inversedBy": "disenos"
+    },
+    "fecha_publicacion": { "type": "date" },
+    "destacado": { "type": "boolean", "default": false },
+    "metadata": { "type": "json" }
+  }
+}

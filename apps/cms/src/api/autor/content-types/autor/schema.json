@@ -1,0 +1,20 @@
+{
+  "kind": "collectionType",
+  "collectionName": "autores",
+  "info": {
+    "singularName": "autor",
+    "pluralName": "autores",
+    "displayName": "Autor"
+  },
+  "attributes": {
+    "nombre": { "type": "string" },
+    "bio": { "type": "text" },
+    "avatar": { "type": "media" },
+    "disenos": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::diseno.diseno",
+      "mappedBy": "autor"
+    }
+  }
+}

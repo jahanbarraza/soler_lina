@@ -1,0 +1,11 @@
+node_modules
+.env
+.env.*
+/apps/cms/.cache
+/apps/web/.next
+/apps/web/out
+build
+dist
+logs
+tmp
+coverage
